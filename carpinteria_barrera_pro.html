@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carpintería Barrera</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#111827;
+color:white;
+overflow-x:hidden;
+}
+
+.sidebar{
+position:fixed;
+left:0;
+top:0;
+width:240px;
+height:100%;
+background:#1f2937;
+padding:25px;
+border-right:1px solid rgba(255,255,255,.1);
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+margin-bottom:40px;
+color:#f59e0b;
+}
+
+.menu{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.menu button{
+background:#374151;
+border:none;
+padding:14px;
+border-radius:12px;
+color:white;
+cursor:pointer;
+transition:.3s;
+font-size:15px;
+}
+
+.menu button:hover{
+background:#f59e0b;
+transform:translateX(5px);
+}
+
+.main{
+margin-left:260px;
+padding:25px;
+}
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+}
+
+.top h1{
+font-size:36px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:20px;
+margin-bottom:25px;
+}
+
+.card{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(10px);
+padding:22px;
+border-radius:20px;
+border:1px solid rgba(255,255,255,.08);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card h3{
+font-size:14px;
+color:#9ca3af;
+margin-bottom:10px;
+}
+
+.card p{
+font-size:32px;
+font-weight:bold;
+}
+
+.grid{
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:20px;
+}
+
+.panel{
+background:rgba(255,255,255,.05);
+border-radius:20px;
+padding:20px;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.panel h2{
+margin-bottom:15px;
+}
+
+canvas{
+background:#0f172a;
+border-radius:15px;
+width:100%;
+height:350px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:12px;
+text-align:center;
+border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.estado1{color:#22c55e;font-weight:bold;}
+.estado2{color:#f59e0b;font-weight:bold;}
+.estado3{color:#ef4444;font-weight:bold;}
+
+.form{
+display:grid;
+gap:10px;
+margin-top:15px;
+}
+
+input{
+padding:12px;
+border:none;
+border-radius:10px;
+background:#374151;
+color:white;
+}
+
+.action{
+background:#f59e0b;
+border:none;
+padding:12px;
+border-radius:12px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.action:hover{
+transform:scale(1.03);
+}
+
+.logs{
+margin-top:15px;
+max-height:180px;
+overflow:auto;
+}
+
+.log{
+background:#374151;
+padding:10px;
+margin-bottom:8px;
+border-radius:10px;
+font-size:14px;
+}
+
+@media(max-width:1000px){
+.grid{
+grid-template-columns:1fr;
+}
+
+.sidebar{
+position:relative;
+width:100%;
+height:auto;
+}
+
+.main{
+margin-left:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+<div class="logo">Carpintería Barrera</div>
+
+<div class="menu">
+<button>📊 Dashboard</button>
+<button>🪵 Inventario</button>
+<button>📦 Materia Prima</button>
+<button>🛠 Proyectos</button>
+<button>💡 Costos de Luz</button>
+<button>📈 Ganancias</button>
+</div>
+</div>
+
+<div class="main">
+
+<div class="top">
+<h1>Dashboard Inteligente</h1>
+<button class="action" onclick="actualizar()">Actualizar Sistema</button>
+</div>
+
+<div class="stats">
+
+<div class="card">
+<h3>Ganancia Total</h3>
+<p id="ganancia">Q24,500</p>
+</div>
+
+<div class="card">
+<h3>Gastos Operativos</h3>
+<p id="gastos">Q15,200</p>
+</div>
+
+<div class="card">
+<h3>Stock de Madera</h3>
+<p id="stock">95</p>
+</div>
+
+<div class="card">
+<h3>Proyectos Activos</h3>
+<p id="proyectos">6</p>
+</div>
+
+</div>
+
+<div class="grid">
+
+<div class="panel">
+
+<h2>Ganancias vs Gastos</h2>
+
+<canvas id="grafica" width="800" height="350"></canvas>
+
+<div class="logs" id="logs">
+<div class="log">Sistema iniciado correctamente</div>
+</div>
+
+</div>
+
+<div class="panel">
+
+<h2>Inventario</h2>
+
+<table id="tabla">
+<tr>
+<th>Madera</th>
+<th>Stock</th>
+<th>Costo</th>
+</tr>
+
+<tr>
+<td>Pino</td>
+<td>45</td>
+<td>Q120</td>
+</tr>
+
+<tr>
+<td>Caoba</td>
+<td>20</td>
+<td>Q350</td>
+</tr>
+
+<tr>
+<td>Cedro</td>
+<td>30</td>
+<td>Q280</td>
+</tr>
+
+</table>
+
+<div class="form">
+<input type="text" id="madera" placeholder="Tipo de madera">
+<input type="number" id="cantidad" placeholder="Cantidad">
+<input type="number" id="precio" placeholder="Costo">
+<button class="action" onclick="agregar()">Agregar Material</button>
+</div>
+
+</div>
+
+</div>
+
+<br><br>
+
+<div class="grid">
+
+<div class="panel">
+
+<h2>Proyectos del Taller</h2>
+
+<table>
+<tr>
+<th>Proyecto</th>
+<th>Estado</th>
+</tr>
+
+<tr>
+<td>Cocina Integral</td>
+<td class="estado1">En ejecución</td>
+</tr>
+
+<tr>
+<td>Puertas de Cedro</td>
+<td class="estado2">En espera</td>
+</tr>
+
+<tr>
+<td>Closet Moderno</td>
+<td class="estado3">Pausado</td>
+</tr>
+
+</table>
+
+</div>
+
+<div class="panel">
+
+<h2>Costos Inteligentes</h2>
+
+<table>
+<tr><td>Tornillos</td><td>Q850</td></tr>
+<tr><td>Pegamento</td><td>Q450</td></tr>
+<tr><td>Sellador</td><td>Q700</td></tr>
+<tr><td>Barniz</td><td>Q950</td></tr>
+<tr><td>Luz eléctrica</td><td>Q1,350</td></tr>
+</table>
+
+<br>
+
+<h2>KPIs IA</h2>
+
+<table>
+<tr><td>Rentabilidad</td><td>72%</td></tr>
+<tr><td>Material más usado</td><td>Pino</td></tr>
+<tr><td>Pérdidas</td><td>Q1,100</td></tr>
+<tr><td>Pronóstico</td><td>Q28,000</td></tr>
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const canvas = document.getElementById("grafica");
+const ctx = canvas.getContext("2d");
+
+let ganancias = [12000,16000,19000,24500];
+let gastos = [9000,11000,13200,15200];
+
+function dibujar(){
+
+ctx.clearRect(0,0,800,350);
+
+ctx.strokeStyle="#22c55e";
+ctx.lineWidth=4;
+ctx.beginPath();
+
+ganancias.forEach((v,i)=>{
+
+let x = 80 + i*170;
+let y = 300 - (v/30000)*240;
+
+if(i===0){
+ctx.moveTo(x,y);
+}else{
+ctx.lineTo(x,y);
+}
+
+ctx.fillStyle="#22c55e";
+ctx.beginPath();
+ctx.arc(x,y,6,0,Math.PI*2);
+ctx.fill();
+
+});
+
+ctx.stroke();
+
+ctx.strokeStyle="#ef4444";
+ctx.lineWidth=4;
+ctx.beginPath();
+
+gastos.forEach((v,i)=>{
+
+let x = 80 + i*170;
+let y = 300 - (v/30000)*240;
+
+if(i===0){
+ctx.moveTo(x,y);
+}else{
+ctx.lineTo(x,y);
+}
+
+ctx.fillStyle="#ef4444";
+ctx.beginPath();
+ctx.arc(x,y,6,0,Math.PI*2);
+ctx.fill();
+
+});
+
+ctx.stroke();
+
+}
+
+function agregar(){
+
+const madera = document.getElementById("madera").value;
+const cantidad = document.getElementById("cantidad").value;
+const precio = document.getElementById("precio").value;
+
+if(madera && cantidad && precio){
+
+const tabla = document.getElementById("tabla");
+
+const fila = tabla.insertRow();
+
+fila.insertCell(0).innerHTML = madera;
+fila.insertCell(1).innerHTML = cantidad;
+fila.insertCell(2).innerHTML = "Q"+precio;
+
+const log = document.createElement("div");
+log.className="log";
+log.innerHTML="Nuevo material agregado: "+madera;
+
+document.getElementById("logs").prepend(log);
+
+alert("Material agregado correctamente");
+
+}
+
+}
+
+function actualizar(){
+
+const nuevaGanancia = Math.floor(Math.random()*6000)+22000;
+const nuevoGasto = Math.floor(Math.random()*4000)+12000;
+
+ganancias.push(nuevaGanancia);
+gastos.push(nuevoGasto);
+
+document.getElementById("ganancia").innerHTML =
+"Q"+nuevaGanancia.toLocaleString();
+
+document.getElementById("gastos").innerHTML =
+"Q"+nuevoGasto.toLocaleString();
+
+const log = document.createElement("div");
+log.className="log";
+
+if(nuevaGanancia > nuevoGasto){
+log.innerHTML="La IA detectó ganancias positivas en el taller";
+}else{
+log.innerHTML="La IA detectó pérdidas operativas";
+}
+
+document.getElementById("logs").prepend(log);
+
+dibujar();
+
+}
+
+dibujar();
+
+</script>
+
+</body>
+</html>
