@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carpintería Barrera</title>
+<style>
+body{font-family:Arial;background:#f4f6f9;margin:0;padding:20px}
+h1{text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+button{padding:10px 15px;border:none;background:#2563eb;color:white;border-radius:8px;cursor:pointer}
+canvas{background:white;border-radius:12px;margin-top:20px}
+</style>
+</head>
+<body>
+
+<h1>Dashboard Empresarial IA</h1>
+
+<div class="cards">
+<div class="card"><h3>Ventas</h3><p id="ventas">Q57,400</p></div>
+<div class="card"><h3>Costos</h3><p id="costos">Q39,000</p></div>
+<div class="card"><h3>Ganancia</h3><p id="ganancia">Q18,400</p></div>
+</div>
+
+<br>
+<button onclick="actualizar()">Actualizar Dashboard</button>
+
+<canvas id="grafica" width="700" height="350"></canvas>
+
+<script>
+const canvas = document.getElementById("grafica");
+const ctx = canvas.getContext("2d");
+
+let ventas = [12000,13500,12800,15000];
+
+function dibujar(){
+ctx.clearRect(0,0,700,350);
+
+ctx.beginPath();
+ctx.strokeStyle = "blue";
+ctx.lineWidth = 3;
+
+ventas.forEach((v,i)=>{
+let x = 80 + i*140;
+let y = 300 - (v/18000)*250;
+
+if(i==0){ctx.moveTo(x,y);}
+else{ctx.lineTo(x,y);}
+
+ctx.fillStyle = "blue";
+ctx.beginPath();
+ctx.arc(x,y,5,0,Math.PI*2);
+ctx.fill();
+});
+
+ctx.stroke();
+}
+
+function actualizar(){
+ventas.push(Math.floor(Math.random()*5000)+12000);
+
+const total = ventas.reduce((a,b)=>a+b,0);
+
+document.getElementById("ventas").innerHTML =
+"Q"+total.toLocaleString();
+
+dibujar();
+
+alert("Dashboard actualizado");
+}
+
+dibujar();
+</script>
+
+</body>
+</html>
